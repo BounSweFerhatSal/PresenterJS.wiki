@@ -8,6 +8,8 @@ This is a **pure javascript** , html , css project which is a page navigator tha
 
 Project has only one HTML Page : index.html. All the scripts are referenced here. 
 
+
+
 Application starts with  the below  code in the main.js  : 
 
 ```js 
@@ -118,10 +120,22 @@ After gathering the target , app traverse the course objects concepts to find th
         this.navStack.push(newConcept);
 ```
 
-   
+### Handling ReturnButton Click
 
-### Handling Back Button Click
+App handles the retun button click in `nav_return` function of app class. This function simply checks if the user is in main course or in a review level then just call the pop() of navStack objcet and sets the top most one as currentConcept as shown below : 
 
+
+```js
+ //We are not in main course , this is a review , pop it and turn back to previous level of stack
+      //pop this concept from navstack
+      this.navStack.pop();
+      //set current concept :
+      this.currentConcept = this.navStack.peek();
+      //Show current page of concept ( that is where we were exactly in on up level)
+      this.currentConcept.show();
+
+```
+  
  
 
  
