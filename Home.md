@@ -18,7 +18,7 @@ This line is creating an instance of the App class in APP.js , and the App class
 
 The main logic can be explained as : 
 
-### 1. Create the Course Object : 
+### 1. Create the Course Object & Concept Objects : 
 
 The `Course` object first calls the `course` function which is given in the `courseStructure.js` in order to obtain the **name of the concepts** functions and their order. Then **it calls the corresponding concept function** for each concept to obtain the pages of the concepts. To call the concept function specified in the course functions returned object , I'm using `eval` after removing the '*' char from function name. For example for given function name as a string : '*conceptB' , I use `eval('concept' + '()')` statement. The real code implementation from the app is below : 
 
@@ -50,12 +50,75 @@ The `Stack` class is  implemented in `Stack.js`. Logic follows with creating a s
 
 The last level of initializing the App object is simply showing the current concept's first page.
 
+```js
+     //show the ifrst page :
+      this.currentConcept.show();
+```
+
 ### 5. Handle Navigation Button Clicks 
 
-next , prev 
+The `nav_next` and the `nav_prev` functions of the App class handles the navigation through the concept and the course. When user clicks to next or previous buttons , app calls the  **next()** or **prev()** function of the concept object which is marked by current concept prop of the app. These functions are set their page index , shows the page and return either a page or the node connections such as `prevConcept` or `nextConcept` , of course if these connections are not set it returns `undefined`. 
+
+Regarding to the type of this return value , app decides either to **jump to the linked course** if the result is an instance of Concept object, or to **return to one level up** in the stack if result is undefined. The other result alternative is getting a string which is a page link , but app ignores this case since there is nothing to do if the return is a page , because this means concept did not came to head or end of concept.
+
+If the `prevConcept` of the concept is undefined and user clicks to prev button , app does nothing , because this can be one of the following situations:
+- This is a review concept , and user came to the head of it
+- This is the main course concept , not a review , and user came to the very first page of it.
+In both situations , app does nothing according to the requirement. 
+
+If the `NextConcept` of the concept is undefined and user clicks to next button , this can be one of the following situations:
+- This is a review concept , and user came to the end of it
+- This is the main course concept , not a review , and user came to the end of it.
+In former situation , app returns one up level. In latter app does nothing.
+
+Below code is shows how app handles jumping to a linked Concept : 
+
+```js
+
+if (ret instanceof Concept) {
+      //Concept ended , we have the link to next concept , so go to it :
+      this.currentConcept = ret;
+      //pop the old one , puh the new one :
+      this.navStack.pop();
+      this.navStack.push(this.currentConcept);
+
+      //show the ifrst page :
+      this.currentConcept.show();
+
+```
+ 
 
 ### Handle TOC page clicks 
 
+App uses the `Toc_Page_Click` call back function as click event handler of TOC links. But the links does not have any href attribute , instead TOC object sets two  `data-concept` and `data-page`while it is creating the links , hence we can get the target concept and page data belongs to link clicked by the user by below code :
+
+```js
+    let targetConcept = event.target.getAttribute("data-concept");
+    let pageindex = event.target.getAttribute("data-page");
+
+```
+
+After gathering the target , app traverse the course objects concepts to find the target , then it creates a new Concept in order to avoid changing the original object. But app does not copies the `prevConcept` and `nextConcept` props. Because we want the app to get an `undefined` result proc next and prev functions, so the app can understand that this is a review concept and it shoul turn back to 1 up level in the stack. Lastly app pushes this newconcept object to the stack and set it as the currentConcept as shown below : 
+
+```js
+//find target concept;
+    this.courseObj.concepts.forEach((courseConcept) => {
+      if (courseConcept.id == targetConcept) {
+        // create a copy ( we dont want to modify the original one !):
+        let newConcept = new Concept();
+
+        newConcept.id = courseConcept.id;
+        newConcept.pages = courseConcept.pages;
+        newConcept.index = pageindex;
+
+        //it's ready  , set this as currentconcept , show the page and  push it to navstack.
+        this.currentConcept = newConcept;
+        this.currentConcept.show();
+
+        this.navStack.push(newConcept);
+```
+
+   
 
 ### Handling Back Button Click
 
