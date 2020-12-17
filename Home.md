@@ -8,7 +8,25 @@ This is a **pure javascript** , html , css project which is a page navigator tha
 
 Project has only one HTML Page : index.html. All the scripts are referenced here. 
 
+- The structure given is in **courseStructure.js** file. 
+- The files have to be in the pathes given in the structure. 
+- The code is based on OOP
+- **No third paty js, css included**
+- Navigation is based on a **Stack data structure** , which is developed from scratch.
+- Tests are applied without any test framework.
 
+## Classes : 
+
+- `App` :  the main logic 
+- `Helper` provides some common functionalities for reuse , in order to make code more readable.
+- `IFrameHelper` creates the Iframe and handles page loading.
+- `Stack` : The pure js stack implemention.
+- `Course` Creates and Provides the Concepts
+- `Concept` Represents a concept as a double linked list Node 
+- `TOC` :  Table Of Concept class , creates TOC UI and handles the events.
+- `Test` :  Apply Test without a test framework. 
+
+## Applcation Logic
 
 Application starts with  the below  code in the main.js  : 
 
@@ -90,7 +108,7 @@ if (ret instanceof Concept) {
 ```
  
 
-### Handle TOC page clicks 
+### 6. Handle TOC page clicks 
 
 App uses the `Toc_Page_Click` call back function as click event handler of TOC links. But the links does not have any href attribute , instead TOC object sets two  `data-concept` and `data-page`while it is creating the links , hence we can get the target concept and page data belongs to link clicked by the user by below code :
 
@@ -120,7 +138,7 @@ After gathering the target , app traverse the course objects concepts to find th
         this.navStack.push(newConcept);
 ```
 
-### Handling ReturnButton Click
+### 7. Handling Return Button Click
 
 App handles the retun button click in `nav_return` function of app class. This function simply checks if the user is in main course or in a review level then just call the pop() of navStack objcet and sets the top most one as currentConcept as shown below : 
 
