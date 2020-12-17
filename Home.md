@@ -26,7 +26,7 @@ Project has only one HTML Page : index.html. All the scripts are referenced here
 - `TOC` :  Table Of Concept class , creates TOC UI and handles the events.
 - `Test` :  Apply Test without a test framework. 
 
-## Applcation Logic
+## Application Logic
 
 Application starts with  the below  code in the main.js  : 
 
@@ -154,6 +154,97 @@ App handles the retun button click in `nav_return` function of app class. This f
 
 ```
   
+## Tests 
+
+Application can be tested using the `Test` class located in `Test.js`. The test logic is based on : 
+
+- Creating a new app object for each test in order to reset the app to the first state of it 
+- Specifying the expected results of each test case 
+- Manipulation the UI using code such as clicking buttons or links
+- Checking if the expecting results of the manipulations are equals to the expected ones.
+
+Since there is no test framework , I implemented two mandatory functions for each test suite : 
+
+```js
+
+   //assertion functions 
+    assertEqual = (expected, actual) => {
+        return actual == expected;
+    };
+
+    //log results
+    logTest = (testName, result) => {
+        console.log("Test : " + testName + (result ==true ? " ..................  Passed." : "Failed!!!"));
+    };
  
+
+``` 
+
+The test can be triggered by clicking to Test button on the UI.
+There are 4 tests in the test class : 
+
+1. test_If_StartPoint_Correct()
+2. test_If_NavButtons_Correct()
+3. test_If_TOC_Correct()
+4. test_If_Return_Correct()
+
+The below example is the test_If_Return_Correct code : 
+
+```js
+
+  test_If_Return_Correct() {
+
+        //first reset the app : 
+        this.resetApp();
+
+        //expected back:
+        let exp_ReturnPage = this._app.courseObj.concepts[1].pages[2];
+
+
+        //Apply Next 5 times : goto conceptB 3.page
+        for (let index = 0; index < 5; index++) {
+            let btnn = document.getElementById("btnNext");
+            btnn.click();
+    
+        }
+
+         //Apply Toc CLikc to Concept A 2.page:
+         let link = Helper.select('a[data-concept="conceptA"][data-page="1"]')[0];
+         link.click();
+ 
+         //Apply Return Click
+        let btnr= document.getElementById("btnReturn");
+        btnr.click();
+       
+         //actual : 
+         let curPage_afterReturn = this._app.currentConcept.pages[this._app.currentConcept.index];
+         //get result 1
+         let result = this.assertEqual(exp_ReturnPage, curPage_afterReturn);
+         this.logTest("If_Return_Correct", result);
+ 
+    }
+
+```
+
+This test function follows steps below : 
+- Specifies that the expected page is the 3th page of the second concept.
+- Clicks to the next button 5 times 
+- Clicks to TOC for ConceptA - 2.page link 
+- Clicks to Return button.
+- Tests if the current page is equal to expected one.
+
+
+All test results are printed to the console. They all passes , to examine the assesments, click counts or controls can be manipulated to see if the tests fail. 
+
+That's All.
+
+Ferhat SAL.
+Boğaziçi Univercity 
+MS. in Software Engineering.
+
+
+
+ 
+  
 
  
