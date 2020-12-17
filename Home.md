@@ -35,27 +35,30 @@ The `TOC`object is implemented in  `Toc.js` is simply creates nested Unordered L
 
 ### 3. Create the Navigation Stack 
 
-The `Stack` class is  implemented in `Stack.js`. Logic follows with creating a stack in order to hold 'review levels'. The user start    
-  
-  
+The `Stack` class is  implemented in `Stack.js`. Logic follows with creating a stack in order to hold 'review levels'. When user passes to a new concept, app pushes that concept in to the stack and marks it as `currentConcept`. if the stack has only one concept , that means user is at root level , in other words it did not in a 'review' level. If there are more then once concepts in stack the top level element of stack is considered as the current level in our logic. The initialization of this stack in code is below : 
+
+```js 
+//create Navigation Stack :
+    this.navStack = new Stack();
+
+    //set current concept and push it stack
+    this.currentConcept = this.courseObj.concepts[0];
+    this.navStack.push(this.currentConcept);
+```
+
+### 4. Show the first page 
+
+The last level of initializing the App object is simply showing the current concept's first page.
+
+### 5. Handle Navigation Button Clicks 
+
+next , prev 
+
+### Handle TOC page clicks 
 
 
+### Handling Back Button Click
 
-- The structure given is in **courseStructure.js** file. 
-- The files have to be in the pathes given in the structure. 
-- The code is based on OOP
-- **No third paty js, css included**
-- Navigation is based on a **Stack data structure** , which is developed from scratch.
+ 
 
-
-## Classes : 
-
-- `App` :  the main logic 
-- `Helper` provides some common functionalities for reuse , in order to make code more readable.
-- `IFrameHelper` creates the Iframe and handles page loading.
-- `Stack` : The pure js stack implemention.
-- `Course` Creates and Provides the Concepts
-- `Concept` Represents a concept as a double linked list Node 
-- `TOC` :  Table Of Concept class , creates TOC UI and handles the events.
-- `Test` :  Apply Test without a test framework. 
-
+ 
